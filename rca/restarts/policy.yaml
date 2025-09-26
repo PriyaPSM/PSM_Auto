@@ -1,0 +1,23 @@
+# Auto-restart policy
+eligibility:
+  rca_categories:
+    # categories considered safe for auto-restart/self-heal actions
+    - Application Bug
+    - Memory Leak
+    - Service Crash
+    - Configuration Drift
+    - Resource Exhaustion
+  severities:
+    # severities safe to auto-restart without manual approval
+    - Low
+    - Medium
+thresholds:
+  min_incidents: 2          # require at least this many incidents in the window
+  window_days: 90           # lookback window for counting incidents
+  max_avg_mttr_hours: 8     # only if mean MTTR is below this (restart helps)
+restart_commands:
+  # Map projects/services to restart commands. Edit as needed.
+  # If a project is missing here, a generic systemd/docker probe will be proposed.
+  ExampleService: "sudo systemctl restart exampleservice"
+  payments-api: "docker compose -f /srv/payments/docker-compose.yml restart api"
+  web-frontend: "sudo systemctl restart nginx"
